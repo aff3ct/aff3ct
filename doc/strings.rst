@@ -385,7 +385,7 @@
 
 .. |factory::Decoder_conv::p+poly| replace::
    Set the polynomials describing the feedforward convolutional code, should
-   be of the form "{A,B}".
+   be of the form "{A,B}" (or "{A,B,C}", etc. for the rates lower than 1/2).
 
 .. |factory::Decoder_conv::p+lists,L| replace::
    Set the number of lists to maintain in the |PLVA| decoder.
@@ -557,7 +557,9 @@
 .. |factory::Encoder_conv::p+poly| replace::
    Set the polynomials that define the feedforward convolutional code (or the
    trellis structure). The expected form is :math:`\{A,B\}` where :math:`A`
-   and :math:`B` are given in octal.
+   and :math:`B` are given in octal. More than two polynomials can be given
+   (:math:`\{A,B,C\}`, etc.): with :math:`n` polynomials the rate of the code
+   is :math:`1/n`.
 
 .. -------------------------------------- factory Encoder_repetition parameters
 
