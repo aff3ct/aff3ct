@@ -784,7 +784,7 @@ Decoder_Viterbi_SIHO_intra<B, R, RM>::_rescale(const R* Y_N)
     {
         const auto l = (int)Y_N[i];
         const auto mag = std::min((std::abs(l) * factor + (1 << 14)) >> 15, bound);
-        const auto sign = l >> 31; // 0 or -1
+        const auto sign = -(int)(l < 0); // 0 or -1
         Y_s[i] = (RM)((mag ^ sign) - sign);
     }
     return true;
