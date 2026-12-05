@@ -330,6 +330,9 @@
 #ifndef DECODER_VITERBI_SIHO_HPP_
 #include <Module/Decoder/Conv/Viterbi/Decoder_Viterbi_SIHO.hpp>
 #endif
+#ifndef DECODER_VITERBI_SIHO_INTRA_HPP_
+#include <Module/Decoder/Conv/Viterbi/Decoder_Viterbi_SIHO_intra.hpp>
+#endif
 #ifndef DECODER_VITERBI_LIST_PARALLEL_HPP_
 #include <Module/Decoder/Conv/Viterbi_list/Decoder_Viterbi_list_parallel.hpp>
 #endif
