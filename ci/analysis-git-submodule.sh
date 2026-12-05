@@ -13,8 +13,11 @@
 # those resolve against the aff3ct organization. Third-party submodules (e.g.
 # lib/date) are skipped, we do not control their branches.
 #
-# Each submodule is compared against its *own* default branch, as advertised by
-# its remote: streampu, conf and refs use 'develop', MIPP and cli use 'master'.
+# Each submodule is compared against the long-lived branches of its *own*
+# repository: its default branch, as advertised by its remote, then 'master'
+# and 'develop'. The default branch alone is not enough: it can change while
+# the pinned release still lives in the other one (MIPP: the default branch
+# became 'develop' with the v2, the v1 pinned here is in 'master').
 # Do not assume the branch name matches the one being built here.
 
 set -u
@@ -61,14 +64,31 @@ while read -r KEY PATH_SUB; do
         continue
     fi
 
-    if git merge-base --is-ancestor "$SHA" FETCH_HEAD; then
-        echo "== ${PATH_SUB}: OK (${SHA:0:10} is in '${BRANCH}')"
+    # the default branch first, then the other long-lived branches (if any)
+    FOUND=""
+    CHECKED=""
+    for B in "$BRANCH" master develop; do
+        case " $CHECKED " in *" $B "*) continue ;; esac
+        if [ "$B" != "$BRANCH" ]; then
+            git fetch --quiet origin "$B" 2>/dev/null || continue
+        else
+            git fetch --quiet origin "$B"
+        fi
+        CHECKED="$CHECKED $B"
+        if git merge-base --is-ancestor "$SHA" FETCH_HEAD; then
+            FOUND=$B
+            break
+        fi
+    done
+
+    if [ -n "$FOUND" ]; then
+        echo "== ${PATH_SUB}: OK (${SHA:0:10} is in '${FOUND}')"
     else
         echo "== ${PATH_SUB}: FAILED"
-        echo "   The pinned commit ${SHA} is not in the '${BRANCH}' branch of"
-        echo "   the '${NAME}' submodule. It may only exist as a pull request"
-        echo "   head or in a personal fork, in which case it can disappear at"
-        echo "   any time and leave this repository unclonable."
+        echo "   The pinned commit ${SHA} is not in any of the long-lived branches"
+        echo "   of the '${NAME}' submodule (checked:${CHECKED}). It may only exist"
+        echo "   as a pull request head or in a personal fork, in which case it can"
+        echo "   disappear at any time and leave this repository unclonable."
         echo "   Get that commit merged in the submodule repository first, then"
         echo "   re-point the submodule at the merged revision."
         FAILED=1
