@@ -41,6 +41,9 @@ class Decoder_conv : public Decoder
     void store(const cli::Argument_map_value& vals);
     void get_headers(std::map<std::string, tools::header_list>& headers, const bool full = true) const;
 
+    // tools
+    void check_rate_1_2() const;
+
     // builder
     template<typename B = int, typename Q = float>
     module::Decoder_SIHO<B, Q>* build(const std::vector<std::vector<int>>& trellis,
