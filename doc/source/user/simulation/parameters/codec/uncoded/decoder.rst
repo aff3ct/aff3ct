@@ -31,7 +31,7 @@ Description of the allowed values:
 .. |dec-type_descr_chase| replace:: See the common :ref:`dec-common-dec-type`
    parameter.
 .. |dec-type_descr_ml| replace:: See the common :ref:`dec-common-dec-type`
-   arameter.
+   parameter.
 
 .. _dec-uncoded-dec-implem:
 
