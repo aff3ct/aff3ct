@@ -14,6 +14,7 @@ Codec parameters
    polar/codec
    polar_mk/codec
    polar_pac/codec
+   polar_pt/codec
    ra/codec
    rep/codec
    rs/codec

@@ -11,7 +11,7 @@ This section describes the parameters common to all encoders.
 """"""""""""""
 
    :Type: text
-   :Allowed values: ``NO`` ``AZCW`` ``COSET`` ``USER``
+   :Allowed values: ``AZCW`` ``COSET`` ``USER``
    :Examples: ``--enc-type AZCW``
 
 |factory::Encoder::p+type|

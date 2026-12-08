@@ -183,6 +183,11 @@ Description of the allowed values:
 .. |chn-implem_descr_mkl| replace:: Select an implementation based of the |MKL|
    (only available for x86 architectures).
 
+.. note:: The ``GSL`` and ``MKL`` implementations are only available if
+   |AFF3CT| has been compiled with the ``AFF3CT_LINK_GSL`` and
+   ``AFF3CT_LINK_MKL`` options, respectively (see the
+   :ref:`compilation_cmake_options` section).
+
 .. note:: All the proposed implementations are based on the |MT 19937| |PRNG|
    algorithm :cite:`Matsumoto1998`. The Gaussian distribution
    :math:`\mathcal{N}(\mu,\sigma^2)` is implemented with the Box-Muller method
