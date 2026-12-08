@@ -39,7 +39,7 @@ Coset ::store(const cli::Argument_map_value& vals)
 {
     auto p = this->get_prefix();
 
-    if (vals.exist({ p + "-size", "N" })) this->size = vals.to_int({ p + "-size", "N" });
+    if (vals.exist({ p + "-size" })) this->size = vals.to_int({ p + "-size" });
     if (vals.exist({ p + "-type" })) this->type = vals.at({ p + "-type" });
 }
 
