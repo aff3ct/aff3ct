@@ -65,6 +65,7 @@ Decoder_polar_SCL_MEM_fast_sys<B, R, API_polar>::Decoder_polar_SCL_MEM_fast_sys(
   //, sorter_simd(N)
   , best_idx(L)
   , l_tmp(N)
+  , pruner(L)
 {
     const std::string name = "Decoder_polar_SCL_MEM_fast_sys";
     this->set_name(name);
@@ -157,6 +158,7 @@ Decoder_polar_SCL_MEM_fast_sys<B, R, API_polar>::Decoder_polar_SCL_MEM_fast_sys(
   //, sorter_simd(N)
   , best_idx(L)
   , l_tmp(N)
+  , pruner(L)
 {
     const std::string name = "Decoder_polar_SCL_MEM_fast_sys";
     this->set_name(name);
@@ -817,29 +819,33 @@ Decoder_polar_SCL_MEM_fast_sys<B, R, API_polar>::update_paths_r1(const int r_d,
 
         // L first of the lists are the L best paths
         const auto n_list = (n_active_paths * 4 >= L) ? L : n_active_paths * 4;
-        bool sorted = false;
-        switch (this->L)
+        bool sorted =
+          n_active_paths == this->L && pruner.select(metrics_vec[1].data(), this->L, 4, n_list, sorter_net, best_idx);
+        if (!sorted)
         {
-            case 2:
-                sorter_net.template partial_sort_template<2, 2 * 4>(metrics_vec[1].data(), best_idx, n_list);
-                sorted = true;
-                break;
-            case 4:
-                sorter_net.template partial_sort_template<4, 4 * 4>(metrics_vec[1].data(), best_idx, n_list);
-                sorted = true;
-                break;
-            case 8:
-                sorter_net.template partial_sort_template<8, 8 * 4>(metrics_vec[1].data(), best_idx, n_list);
-                sorted = true;
-                break;
-            case 16:
-                sorter_net.template partial_sort_template<16, 16 * 4>(metrics_vec[1].data(), best_idx, n_list);
-                sorted = true;
-                break;
-            case 32:
-                sorter_net.template partial_sort_template<32, 32 * 4>(metrics_vec[1].data(), best_idx, n_list);
-                sorted = true;
-                break;
+            switch (this->L)
+            {
+                case 2:
+                    sorter_net.template partial_sort_template<2, 2 * 4>(metrics_vec[1].data(), best_idx, n_list);
+                    sorted = true;
+                    break;
+                case 4:
+                    sorter_net.template partial_sort_template<4, 4 * 4>(metrics_vec[1].data(), best_idx, n_list);
+                    sorted = true;
+                    break;
+                case 8:
+                    sorter_net.template partial_sort_template<8, 8 * 4>(metrics_vec[1].data(), best_idx, n_list);
+                    sorted = true;
+                    break;
+                case 16:
+                    sorter_net.template partial_sort_template<16, 16 * 4>(metrics_vec[1].data(), best_idx, n_list);
+                    sorted = true;
+                    break;
+                case 32:
+                    sorter_net.template partial_sort_template<32, 32 * 4>(metrics_vec[1].data(), best_idx, n_list);
+                    sorted = true;
+                    break;
+            }
         }
         if (!sorted) sorter.partial_sort(metrics_vec[1].data(), best_idx, L * 4, n_list);
 
@@ -930,29 +936,33 @@ Decoder_polar_SCL_MEM_fast_sys<B, R, API_polar>::update_paths_r1(const int off_l
 
         // L first of the lists are the L best paths
         const auto n_list = (n_active_paths * 4 >= L) ? L : n_active_paths * 4;
-        bool sorted = false;
-        switch (this->L)
+        bool sorted =
+          n_active_paths == this->L && pruner.select(metrics_vec[1].data(), this->L, 4, n_list, sorter_net, best_idx);
+        if (!sorted)
         {
-            case 2:
-                sorter_net.template partial_sort_template<2, 2 * 4>(metrics_vec[1].data(), best_idx, n_list);
-                sorted = true;
-                break;
-            case 4:
-                sorter_net.template partial_sort_template<4, 4 * 4>(metrics_vec[1].data(), best_idx, n_list);
-                sorted = true;
-                break;
-            case 8:
-                sorter_net.template partial_sort_template<8, 8 * 4>(metrics_vec[1].data(), best_idx, n_list);
-                sorted = true;
-                break;
-            case 16:
-                sorter_net.template partial_sort_template<16, 16 * 4>(metrics_vec[1].data(), best_idx, n_list);
-                sorted = true;
-                break;
-            case 32:
-                sorter_net.template partial_sort_template<32, 32 * 4>(metrics_vec[1].data(), best_idx, n_list);
-                sorted = true;
-                break;
+            switch (this->L)
+            {
+                case 2:
+                    sorter_net.template partial_sort_template<2, 2 * 4>(metrics_vec[1].data(), best_idx, n_list);
+                    sorted = true;
+                    break;
+                case 4:
+                    sorter_net.template partial_sort_template<4, 4 * 4>(metrics_vec[1].data(), best_idx, n_list);
+                    sorted = true;
+                    break;
+                case 8:
+                    sorter_net.template partial_sort_template<8, 8 * 4>(metrics_vec[1].data(), best_idx, n_list);
+                    sorted = true;
+                    break;
+                case 16:
+                    sorter_net.template partial_sort_template<16, 16 * 4>(metrics_vec[1].data(), best_idx, n_list);
+                    sorted = true;
+                    break;
+                case 32:
+                    sorter_net.template partial_sort_template<32, 32 * 4>(metrics_vec[1].data(), best_idx, n_list);
+                    sorted = true;
+                    break;
+            }
         }
         if (!sorted) sorter.partial_sort(metrics_vec[1].data(), best_idx, L * 4, n_list);
 
@@ -1318,29 +1328,33 @@ Decoder_polar_SCL_MEM_fast_sys<B, R, API_polar>::update_paths_spc(const int r_d,
 
     // L first of the lists are the L best paths
     const auto n_list = (n_active_paths * n_cands >= L) ? L : n_active_paths * n_cands;
-    bool sorted = false;
-    switch (this->L)
+    bool sorted =
+      n_active_paths == this->L && pruner.select(metrics_vec[2].data(), this->L, n_cands, n_list, sorter_net, best_idx);
+    if (!sorted)
     {
-        case 2:
-            sorter_net.template partial_sort_template<2, 2 * 4>(metrics_vec[2].data(), best_idx, n_list);
-            sorted = true;
-            break;
-        case 4:
-            sorter_net.template partial_sort_template<4, 4 * 8>(metrics_vec[2].data(), best_idx, n_list);
-            sorted = true;
-            break;
-        case 8:
-            sorter_net.template partial_sort_template<8, 8 * 8>(metrics_vec[2].data(), best_idx, n_list);
-            sorted = true;
-            break;
-        case 16:
-            sorter_net.template partial_sort_template<16, 16 * 8>(metrics_vec[2].data(), best_idx, n_list);
-            sorted = true;
-            break;
-        case 32:
-            sorter_net.template partial_sort_template<32, 32 * 8>(metrics_vec[2].data(), best_idx, n_list);
-            sorted = true;
-            break;
+        switch (this->L)
+        {
+            case 2:
+                sorter_net.template partial_sort_template<2, 2 * 4>(metrics_vec[2].data(), best_idx, n_list);
+                sorted = true;
+                break;
+            case 4:
+                sorter_net.template partial_sort_template<4, 4 * 8>(metrics_vec[2].data(), best_idx, n_list);
+                sorted = true;
+                break;
+            case 8:
+                sorter_net.template partial_sort_template<8, 8 * 8>(metrics_vec[2].data(), best_idx, n_list);
+                sorted = true;
+                break;
+            case 16:
+                sorter_net.template partial_sort_template<16, 16 * 8>(metrics_vec[2].data(), best_idx, n_list);
+                sorted = true;
+                break;
+            case 32:
+                sorter_net.template partial_sort_template<32, 32 * 8>(metrics_vec[2].data(), best_idx, n_list);
+                sorted = true;
+                break;
+        }
     }
     if (!sorted) sorter.partial_sort(metrics_vec[2].data(), best_idx, n_cands * L, n_list);
 
@@ -1466,29 +1480,33 @@ Decoder_polar_SCL_MEM_fast_sys<B, R, API_polar>::update_paths_spc(const int off_
 
     // L first of the lists are the L best paths
     const auto n_list = (n_active_paths * n_cands >= L) ? L : n_active_paths * n_cands;
-    bool sorted = false;
-    switch (this->L)
+    bool sorted =
+      n_active_paths == this->L && pruner.select(metrics_vec[2].data(), this->L, n_cands, n_list, sorter_net, best_idx);
+    if (!sorted)
     {
-        case 2:
-            sorter_net.template partial_sort_template<2, 2 * 4>(metrics_vec[2].data(), best_idx, n_list);
-            sorted = true;
-            break;
-        case 4:
-            sorter_net.template partial_sort_template<4, 4 * 8>(metrics_vec[2].data(), best_idx, n_list);
-            sorted = true;
-            break;
-        case 8:
-            sorter_net.template partial_sort_template<8, 8 * 8>(metrics_vec[2].data(), best_idx, n_list);
-            sorted = true;
-            break;
-        case 16:
-            sorter_net.template partial_sort_template<16, 16 * 8>(metrics_vec[2].data(), best_idx, n_list);
-            sorted = true;
-            break;
-        case 32:
-            sorter_net.template partial_sort_template<32, 32 * 8>(metrics_vec[2].data(), best_idx, n_list);
-            sorted = true;
-            break;
+        switch (this->L)
+        {
+            case 2:
+                sorter_net.template partial_sort_template<2, 2 * 4>(metrics_vec[2].data(), best_idx, n_list);
+                sorted = true;
+                break;
+            case 4:
+                sorter_net.template partial_sort_template<4, 4 * 8>(metrics_vec[2].data(), best_idx, n_list);
+                sorted = true;
+                break;
+            case 8:
+                sorter_net.template partial_sort_template<8, 8 * 8>(metrics_vec[2].data(), best_idx, n_list);
+                sorted = true;
+                break;
+            case 16:
+                sorter_net.template partial_sort_template<16, 16 * 8>(metrics_vec[2].data(), best_idx, n_list);
+                sorted = true;
+                break;
+            case 32:
+                sorter_net.template partial_sort_template<32, 32 * 8>(metrics_vec[2].data(), best_idx, n_list);
+                sorted = true;
+                break;
+        }
     }
     if (!sorted) sorter.partial_sort(metrics_vec[2].data(), best_idx, n_cands * L, n_list);
 

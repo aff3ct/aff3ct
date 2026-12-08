@@ -915,6 +915,12 @@
 #ifndef LC_SORTER_SIMD_HPP
 #include <Tools/Algo/Sort/LC_sorter_simd.hpp>
 #endif
+#ifndef PRUNE_COMPACT_HPP
+#include <Tools/Algo/Sort/Prune_compact.hpp>
+#endif
+#ifndef PRUNE_SELECTOR_HPP
+#include <Tools/Algo/Sort/Prune_selector.hpp>
+#endif
 #ifndef SORTING_NETWORK_HPP
 #include <Tools/Algo/Sort/Sorting_network.hpp>
 #endif
