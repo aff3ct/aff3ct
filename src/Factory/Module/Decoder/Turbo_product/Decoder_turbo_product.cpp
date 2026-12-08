@@ -118,6 +118,7 @@ Decoder_turbo_product ::get_description(cli::Argument_map_info& args) const
     }
 
     cli::add_options(args.at({ p + "-type", "D" }), 0, "CP");
+    cli::add_options(args.at({ p + "-implem" }), 0, "FAST");
 
     tools::add_arg(args, p, class_name + "p+ite,i", cli::Integer(cli::Positive(), cli::Non_zero()));
 
