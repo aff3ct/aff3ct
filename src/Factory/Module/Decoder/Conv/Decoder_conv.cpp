@@ -1,10 +1,16 @@
 #include <cmath>
 #include <cstdio>
+#include <mipp.h>
+#include <sstream>
 #include <streampu.hpp>
+#include <string>
+#include <type_traits>
 #include <utility>
 
 #include "Factory/Module/Decoder/Conv/Decoder_conv.hpp"
+#include "Factory/Module/Encoder/Conv/Encoder_conv.hpp"
 #include "Module/Decoder/Conv/Viterbi/Decoder_Viterbi_SIHO.hpp"
+#include "Module/Decoder/Conv/Viterbi/Decoder_Viterbi_SIHO_intra.hpp"
 #include "Module/Decoder/Conv/Viterbi_list/Decoder_Viterbi_list_parallel.hpp"
 #include "Tools/Documentation/documentation.h"
 
@@ -18,7 +24,8 @@ Decoder_conv ::Decoder_conv(const std::string& prefix)
   : Decoder(Decoder_conv_name, prefix)
 {
     this->type = "VITERBI";
-    this->implem = "STD";
+    // the fast implementation is a SIMD one
+    this->implem = mipp::N<float>() > 1 ? "FAST" : "NAIVE";
     this->systematic = false;
 }
 
@@ -39,7 +46,7 @@ Decoder_conv ::get_description(cli::Argument_map_info& args) const
     args.erase({ p + "-cw-size", "N" });
 
     cli::add_options(args.at({ p + "-type", "D" }), 0, "VITERBI", "PLVA");
-    cli::add_options(args.at({ p + "-implem" }), 0, "STD");
+    cli::add_options(args.at({ p + "-implem" }), 0, "FAST");
 
     tools::add_arg(args, p, class_name + "p+poly", cli::Text());
 
@@ -56,20 +63,12 @@ Decoder_conv ::store(const cli::Argument_map_value& vals)
     if (vals.exist({ p + "-type", "D" })) this->type = vals.at({ p + "-type", "D" });
     if (vals.exist({ p + "-lists", "L" })) this->L = vals.to_int({ p + "-lists", "L" });
 
-    if (vals.exist({ p + "-poly" }))
-    {
-        auto poly_str = vals.at({ p + "-poly" });
+    if (vals.exist({ p + "-poly" })) this->poly = Encoder_conv::read_poly(vals.at({ p + "-poly" }));
 
-#ifdef _MSC_VER
-        sscanf_s(poly_str.c_str(), "{%o,%o}", &this->poly[0], &this->poly[1]);
-#else
-        std::sscanf(poly_str.c_str(), "{%o,%o}", &this->poly[0], &this->poly[1]);
-#endif
-    }
-
-    const int n_ff = (int)std::floor(std::log2((float)std::max(this->poly[0], this->poly[1])));
-    this->tail_length = 2 * n_ff;
-    this->N_cw = 2 * this->K + this->tail_length;
+    const int n_poly = (int)this->poly.size();
+    const int n_ff = Encoder_conv::get_n_ff(this->poly);
+    this->tail_length = n_poly * n_ff;
+    this->N_cw = n_poly * this->K + this->tail_length;
     this->R = (float)this->K / (float)this->N_cw;
 }
 
@@ -85,11 +84,38 @@ Decoder_conv ::get_headers(std::map<std::string, tools::header_list>& headers, c
         if (this->tail_length && full)
             headers[p].push_back(std::make_pair("Tail length", std::to_string(this->tail_length)));
 
-        std::stringstream poly;
-        poly << "{0" << std::oct << this->poly[0] << ",0" << std::oct << this->poly[1] << "}";
-        headers[p].push_back(std::make_pair(std::string("Polynomials"), poly.str()));
+        headers[p].push_back(std::make_pair(std::string("Polynomials"), Encoder_conv::poly_to_string(this->poly)));
 
         if (this->type == "PLVA") headers[p].push_back(std::make_pair("Num. of lists (L)", std::to_string(this->L)));
+    }
+}
+
+namespace
+{
+// the path metrics of the fast implementation are in floating-point if the LLRs are in floating-point and on 16 bits
+// if the LLRs are in fixed-point (8-bit or 16-bit)
+template<typename Q, bool IS_INTEGRAL = std::is_integral<Q>::value>
+struct Path_metric
+{
+    using type = Q;
+};
+
+template<typename Q>
+struct Path_metric<Q, true>
+{
+    using type = int16_t;
+};
+}
+
+void
+Decoder_conv ::check_rate_1_2() const
+{
+    if (this->poly.size() != 2)
+    {
+        std::stringstream message;
+        message << "This decoder only supports the codes of rate 1/2 ('poly.size()' = " << this->poly.size()
+                << "), the other rates are supported by the fast implementation of the Viterbi decoder.";
+        throw spu::tools::invalid_argument(__FILE__, __LINE__, __func__, message.str());
     }
 }
 
@@ -97,13 +123,25 @@ template<typename B, typename Q>
 module::Decoder_SIHO<B, Q>*
 Decoder_conv ::build_viterbi(const std::vector<std::vector<int>>& trellis) const
 {
-    return new module::Decoder_Viterbi_SIHO<B, Q>(this->K, trellis, true);
+    if (this->implem == "FAST")
+        return new module::Decoder_Viterbi_SIHO_intra<B, Q, typename Path_metric<Q>::type>(
+          this->K, this->N_cw, trellis, true);
+
+    // "STD" is the former name of the naive implementation
+    if (this->implem == "NAIVE" || this->implem == "STD")
+    {
+        this->check_rate_1_2();
+        return new module::Decoder_Viterbi_SIHO<B, Q>(this->K, trellis, true);
+    }
+
+    throw spu::tools::cannot_allocate(__FILE__, __LINE__, __func__);
 }
 
 template<typename B, typename Q>
 module::Decoder_SIHO<B, Q>*
 Decoder_conv ::build_viterbi_list(const std::vector<std::vector<int>>& trellis, const module::CRC<B>* crc) const
 {
+    this->check_rate_1_2();
     return new module::Decoder_Viterbi_list_parallel<B, Q>(this->K, this->N_cw, this->L, *crc, trellis, true);
 }
 

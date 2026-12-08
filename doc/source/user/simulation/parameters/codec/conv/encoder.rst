@@ -14,7 +14,14 @@
 |factory::Encoder::p+info-bits,K|
 
 The codeword size :math:`N` is automatically deduced:
-:math:`N = 2 \times (K + \log_2(ts))` where :math:`ts` is the trellis size.
+:math:`N = n \times (K + \log_2(ts))` where :math:`ts` is the trellis size and
+:math:`n` is the number of generator polynomials (:math:`n = 2` by default, see
+the :ref:`enc-conv-enc-poly` parameter).
+
+With more than two polynomials (for instance ``--enc-poly "{0171,0133,0165}"``
+for a rate 1/3 code), the outputs of all the polynomials are interleaved in
+the same way. These codes can only be decoded with the ``FAST`` implementation
+of the Viterbi decoder (see the :ref:`dec-conv-dec-implem` parameter).
 
 .. _enc-conv-enc-type:
 
