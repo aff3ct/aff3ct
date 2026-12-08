@@ -36,8 +36,6 @@ CRC ::get_description(cli::Argument_map_info& args) const
     tools::add_arg(
       args, p, class_name + "p+info-bits,K", cli::Integer(cli::Positive(), cli::Non_zero()), cli::arg_rank::REQ);
 
-    tools::add_arg(args, p, class_name + "p+fra,F", cli::Integer(cli::Positive(), cli::Non_zero()));
-
     tools::add_arg(args, p, class_name + "p+type,p+poly", cli::Text());
 
     tools::add_arg(args, p, class_name + "p+implem", cli::Text(cli::Including_set("STD", "FAST", "INTER")));

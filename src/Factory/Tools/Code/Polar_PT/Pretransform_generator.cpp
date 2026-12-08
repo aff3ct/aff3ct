@@ -45,8 +45,6 @@ Pretransform_generator ::get_description(cli::Argument_map_info& args) const
 
     // tools::add_arg(args, p, class_name + "p+awgn-path", cli::Path(cli::openmode::read));
 
-    // tools::add_arg(args, p, class_name + "p+dump-path", cli::Folder(cli::openmode::write));
-
     tools::add_arg(args, p, class_name + "p+path", cli::Text());
 }
 
@@ -61,7 +59,6 @@ Pretransform_generator ::store(const cli::Argument_map_value& vals)
     // if (vals.exist({ p + "-noise" })) this->noise = vals.to_float({ p + "-noise" });
     if (vals.exist({ p + "-path" })) this->path_fb = vals.to_path({ p + "-path" });
     if (vals.exist({ p + "-gen-method" })) this->type = vals.at({ p + "-gen-method" });
-    if (vals.exist({ p + "-dump-path" })) this->dump_channels_path = vals.to_folder({ p + "-dump-path" });
 }
 
 void
@@ -74,8 +71,6 @@ Pretransform_generator ::get_headers(std::map<std::string, tools::header_list>& 
     // if (full) headers[p].push_back(std::make_pair("Codeword size (N)", std::to_string(this->N_cw)));
     // headers[p].push_back(std::make_pair("Noise", this->noise == -1.0f ? "adaptive" : std::to_string(this->noise)));
     if (this->type == "FILE") headers[p].push_back(std::make_pair("Path", this->path_fb));
-    // if (!this->dump_channels_path.empty() && (this->type == "GA" || this->type == "BEC"))
-    //     headers[p].push_back(std::make_pair("Dump channels path", this->dump_channels_path));
 }
 
 tools::Pretransform_generator*

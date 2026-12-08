@@ -24,7 +24,6 @@ extern const std::string Encoder_polar_PT_prefix;
 class Encoder_polar_PT : public Encoder
 {
   public:
-    std::string pt_path = "NO";
     std::string conv = "NO";
     explicit Encoder_polar_PT(const std::string& p = Encoder_polar_PT_prefix);
     virtual ~Encoder_polar_PT() = default;

@@ -26,7 +26,6 @@ extern const std::string Decoder_polar_PT_prefix;
 class Decoder_polar_PT : public Decoder
 {
   public:
-    std::string pt_path = "NO";
     // optional parameters
     std::string simd_strategy = "";
     // std::string polar_nodes = "{R0,R0L,R1,REP,REPL,SPC}";
