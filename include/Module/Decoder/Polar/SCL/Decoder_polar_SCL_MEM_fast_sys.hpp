@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "Tools/Algo/Sort/LC_sorter.hpp"
+#include "Tools/Algo/Sort/Prune_selector.hpp"
 #include "Tools/Algo/Sort/Sorting_network.hpp"
 #include "Tools/Code/Polar/API/API_polar_dynamic_seq.hpp"
 #include "Tools/Code/Polar/Pattern_polar_parser.hpp"
@@ -67,6 +68,7 @@ class Decoder_polar_SCL_MEM_fast_sys
     //	tools::LC_sorter_simd<R>          sorter_simd;
     std::vector<int> best_idx;
     mipp::vector<R> l_tmp;
+    tools::Prune_selector<R> pruner; // exact pruning before the Rate-1 and SPC selections
 
   public:
     Decoder_polar_SCL_MEM_fast_sys(const int& K, const int& N, const int& L, const std::vector<bool>& frozen_bits);
