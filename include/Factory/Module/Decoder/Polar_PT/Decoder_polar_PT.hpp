@@ -27,13 +27,7 @@ class Decoder_polar_PT : public Decoder
 {
   public:
     // optional parameters
-    std::string simd_strategy = "";
-    // std::string polar_nodes = "{R0,R0L,R1,REP,REPL,SPC}";
-    std::string polar_nodes = "{R0,R1}";
-    bool full_adaptive = true;
-    std::string conv = "NO";
     int L = 8;
-    int n_ite = 1;
 
     explicit Decoder_polar_PT(const std::string& p = Decoder_polar_PT_prefix);
     virtual ~Decoder_polar_PT() = default;

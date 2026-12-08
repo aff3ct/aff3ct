@@ -30,8 +30,6 @@ class Pretransform_generator : public Factory
     // optional parameters
     std::string type = "FILE";
     std::string path_fb = "conf/cde/awgn_polar_codes/PT";
-    std::string path_pb = "../lib/polar_bounds/bin/polar_bounds";
-    float noise = -1.f;
 
     // -------------------------------------------------------------------------------------------------------- METHODS
     explicit Pretransform_generator(const std::string& p = Pretransform_generator_prefix);

@@ -143,10 +143,6 @@ Codec_polar_PT ::store(const cli::Argument_map_value& vals)
 
     dec->systematic = enc->systematic;
 
-    auto enc_pac = dynamic_cast<Encoder_polar_PT*>(enc.get());
-    auto dec_pac = dynamic_cast<Decoder_polar_PT*>(dec.get());
-    dec_pac->conv = enc_pac->conv;
-
     dec->store(vals);
 
     K = enc->K;
