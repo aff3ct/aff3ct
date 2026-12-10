@@ -31,11 +31,7 @@ Encoder_polar_PT::get_description(cli::Argument_map_info& args) const
     Encoder::get_description(args);
 
     auto p = this->get_prefix();
-    const std::string class_name = "factory::Encoder_polar_PT::";
-
     cli::add_options(args.at({ p + "-type" }), 0, "POLAR_PT");
-
-    // tools::add_arg(args, p, class_name + "p+pt", cli::Text());
 }
 
 void
@@ -46,7 +42,6 @@ Encoder_polar_PT::store(const cli::Argument_map_value& vals)
     auto p = this->get_prefix();
     // std::cout << "prefix: " << p << __FILE__ << std::endl;
 
-    // if (vals.exist({ p + "-pt" })) this->pt_path = vals.at({ p + "-pt" });
     this->systematic = false;
 }
 
@@ -55,8 +50,6 @@ Encoder_polar_PT::get_headers(std::map<std::string, tools::header_list>& headers
 {
     Encoder::get_headers(headers, full);
     auto p = this->get_prefix();
-
-    // headers[p].push_back(std::make_pair("Pre-Transform", this->pt_path));
 }
 
 template<typename B>

@@ -33,7 +33,6 @@ class Decoder_polar : public Decoder
     bool full_adaptive = true;
     int n_ite = 1;
     int L = 8;
-    int T = 8;
 
     // -------------------------------------------------------------------------------------------------------- METHODS
     explicit Decoder_polar(const std::string& p = Decoder_polar_prefix);

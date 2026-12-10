@@ -60,7 +60,7 @@ sanitize(const std::string& value)
 
     new_value = std::regex_replace(new_value, std::regex("``([^``]*)``"), "'$1'");
     new_value = std::regex_replace(new_value, std::regex("`([^`]*)`_"), "$1");
-    new_value = std::regex_replace(new_value, std::regex(":math:`([^ ]*)`"), ";;$1;;");
+    new_value = std::regex_replace(new_value, std::regex(":math:`([^`]*)`"), ";;$1;;");
 
     regexes.push_back(std::regex("\\|([^ ]*)\\|"));
     regexes.push_back(std::regex("`([^`]*)`"));
@@ -156,7 +156,7 @@ extract_documentation(const std::string& key)
 
             std::string line;
             if (rst_file.is_open())
-                while (std::getline(rst_file, line) && !rst_file.eof() && !rst_file.fail() && !rst_file.bad())
+                while (std::getline(rst_file, line))
                     lines.push_back(line);
         }
 #else

@@ -84,7 +84,7 @@ Please refer to the |RSC| :ref:`dec-rsc-dec-simd` parameter.
 
    :Type: integer
    :Default: ``2``
-   :Examples: ``--dec-fnc-crc-ite 1``
+   :Examples: ``--dec-crc-start 1``
 
 |factory::Decoder_turbo::p+crc-start|
 

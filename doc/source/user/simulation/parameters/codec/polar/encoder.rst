@@ -75,7 +75,7 @@ Description of the allowed values:
 """""""""""""""""""""""
 
    :Type: text
-   :Allowed values: ``FILE`` ``GA`` ``TV`` ``BEC`` ``5G``
+   :Allowed values: ``FILE`` ``GA`` ``RM`` ``TV`` ``BEC`` ``5G``
    :Examples: ``--enc-fb-gen-method FILE``
 
 |factory::Frozenbits_generator::p+gen-method|
@@ -86,6 +86,9 @@ Description of the allowed values:
 | Value    | Description                                                       |
 +==========+===================================================================+
 | ``GA``   | Select the |GA| method from :cite:`Trifonov2012`.                 |
++----------+-------------------------------------------------------------------+
+| ``RM``   | Select the Reed-Muller construction: the channels of highest row  |
+|          | weight in the generator matrix are selected.                      |
 +----------+-------------------------------------------------------------------+
 | ``TV``   | Select the |TV| method which is based on Density Evolution (|DE|) |
 |          | approach from :cite:`Tal2013`, to use with the                    |
@@ -105,8 +108,8 @@ Description of the allowed values:
    are optimized for each |SNR| point. To override this behavior you can use
    the :ref:`enc-polar-enc-fb-noise` parameter.
 
-.. note:: When using the ``FILE`` method, the frozen bits are always the same
-   regardless of the |SNR| value.
+.. note:: When using the ``FILE`` or the ``RM`` method, the frozen bits are
+   always the same regardless of the |SNR| value.
 
 .. note:: When using the ``BEC`` method, the frozen bits are optimized for each
    erasure probability.

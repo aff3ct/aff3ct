@@ -39,7 +39,7 @@ Puncturer_LDPC ::get_description(cli::Argument_map_info& args) const
     tools::add_arg(
       args, p, class_name + "p+cw-size,N_cw", cli::Integer(cli::Positive(), cli::Non_zero()), cli::arg_rank::REQ);
 
-    cli::add_options(args.at({ p + "-type" }), 0, "LDPC");
+    cli::add_options(args.at({ p + "-type" }), 0, "LDPC", "LDPC_5G");
 
     tools::add_arg(args, p, class_name + "p+pattern", cli::Text());
 }

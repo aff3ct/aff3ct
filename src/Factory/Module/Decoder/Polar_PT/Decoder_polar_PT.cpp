@@ -73,14 +73,9 @@ Decoder_polar_PT ::get_headers(std::map<std::string, tools::header_list>& header
     {
         auto p = this->get_prefix();
 
-        if (!this->simd_strategy.empty()) headers[p].push_back(std::make_pair("SIMD strategy", this->simd_strategy));
-
         if (this->type == "SCL") headers[p].push_back(std::make_pair("Num. of lists (L)", std::to_string(this->L)));
 
         if (this->type == "SCF") headers[p].push_back(std::make_pair("Num. of flips", std::to_string(this->flips)));
-
-        if ((this->type == "SCL") && this->implem == "FAST")
-            headers[p].push_back(std::make_pair("Polar node types", this->polar_nodes));
     }
 }
 

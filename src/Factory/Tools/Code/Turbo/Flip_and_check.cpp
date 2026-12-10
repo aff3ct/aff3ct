@@ -57,7 +57,7 @@ Flip_and_check ::store(const cli::Argument_map_value& vals)
     if (vals.exist({ p })) this->enable = true;
     if (vals.exist({ p + "-size" })) this->size = vals.to_int({ p + "-size" });
     if (vals.exist({ p + "-q" })) this->q = vals.to_int({ p + "-q" });
-    if (vals.exist({ p + "-crc-start" })) this->crc_start_ite = vals.to_int({ p + "-crc-ite" });
+    if (vals.exist({ p + "-crc-start" })) this->crc_start_ite = vals.to_int({ p + "-crc-start" });
     if (vals.exist({ p + "-ite-s" })) this->ite_step = vals.to_int({ p + "-ite-s" });
     if (vals.exist({ p + "-ite", "i" })) this->n_ite = vals.to_int({ p + "-ite", "i" });
     if (vals.exist({ p + "-ite-m" })) this->ite_min = vals.to_int({ p + "-ite-m" });
