@@ -183,6 +183,11 @@ Description of the allowed values:
 .. |chn-implem_descr_mkl| replace:: Select an implementation based of the |MKL|
    (only available for x86 architectures).
 
+.. note:: The ``GSL`` and ``MKL`` implementations are only available if
+   |AFF3CT| has been compiled with the ``AFF3CT_LINK_GSL`` and
+   ``AFF3CT_LINK_MKL`` options, respectively (see the
+   :ref:`compilation_cmake_options` section).
+
 .. note:: All the proposed implementations are based on the |MT 19937| |PRNG|
    algorithm :cite:`Matsumoto1998`. The Gaussian distribution
    :math:`\mathcal{N}(\mu,\sigma^2)` is implemented with the Box-Muller method
@@ -248,13 +253,14 @@ experiments is an *Intel(R) Xeon(R) CPU E3-1270 v5 @ 3.60GHz* 8 threads |CPU|.
 
    :Type: text
    :Allowed values: ``NO`` ``FRAME`` ``ONETAP``
-   :Default: 1
-   :Examples: ``--chn-gain-occur 10``
+   :Default: ``NO``
+   :Examples: ``--chn-blk-fad NO``
 
 |factory::Channel::p+blk-fad|
 
-.. note:: At this time the ``FRAME`` and ``ONETAP`` block fading are not
-   implemented.
+.. note:: At this time the block fading is not implemented: the ``FRAME`` and
+   ``ONETAP`` values are accepted and reported in the simulation header, but no
+   channel uses them.
 
 .. _chn-chn-gain-occur:
 
@@ -302,34 +308,6 @@ automatically detected). Here is the file structure expected in |ASCII|:
 In binary mode, :math:`F` and :math:`N` have to be 32-bit unsigned integers.
 The next :math:`F \times N` floating-point values can be either in 32-bit or in
 64-bit.
-
-.. TODO Block fading is unused !!!
-   .. _chn-chn-blk-fad:
-
-   ``--chn-blk-fad``
-   """""""""""""""""
-
-      :Type: text
-      :Allowed values: ``FRAME`` ``NO`` ``ONETAP``
-      :Examples: ``--chn-blk-fad FRAME``
-
-   Block fading policy for the RAYLEIGH channel.
-
-   Description of the allowed values:
-
-   +------------+----------------------------+
-   | Value      | Description                |
-   +============+============================+
-   | ``FRAME``  | |chn-blk-fad_descr_frame|  |
-   +------------+----------------------------+
-   | ``NO``     | |chn-blk-fad_descr_no|     |
-   +------------+----------------------------+
-   | ``ONETAP`` | |chn-blk-fad_descr_onetap| |
-   +------------+----------------------------+
-
-   .. |chn-blk-fad_descr_frame| replace:: TODO VALUE FRAME
-   .. |chn-blk-fad_descr_no| replace:: TODO VALUE NO
-   .. |chn-blk-fad_descr_onetap| replace:: TODO VALUE ONETAP
 
 References
 """"""""""

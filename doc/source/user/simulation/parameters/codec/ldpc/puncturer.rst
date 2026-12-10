@@ -19,24 +19,31 @@
 """"""""""""""
 
    :Type: text
-   :Allowed values: ``LDPC`` ``NO``
-   :Default: ``LDPC``
+   :Allowed values: ``LDPC`` ``LDPC_5G`` ``NO``
+   :Default: ``LDPC_5G``
    :Examples: ``--pct-type LDPC``
 
 |factory::Puncturer::p+type|
 
 Description of the allowed values:
 
-+----------+-----------------------+
-| Value    | Description           |
-+==========+=======================+
-| ``NO``   | |pct-type_descr_no|   |
-+----------+-----------------------+
-| ``LDPC`` | |pct-type_descr_ldpc| |
-+----------+-----------------------+
++-------------+-------------------------+
+| Value       | Description             |
++=============+=========================+
+| ``NO``      | |pct-type_descr_no|     |
++-------------+-------------------------+
+| ``LDPC``    | |pct-type_descr_ldpc|   |
++-------------+-------------------------+
+| ``LDPC_5G`` | |pct-type_descr_ldpc5g| |
++-------------+-------------------------+
 
-.. |pct-type_descr_no|   replace:: Disable the puncturer.
-.. |pct-type_descr_ldpc| replace:: Puncture the |LDPC| codeword.
+.. |pct-type_descr_no|     replace:: Disable the puncturer.
+.. |pct-type_descr_ldpc|   replace:: Puncture the |LDPC| codeword according to
+   the :ref:`pct-ldpc-pct-pattern` parameter.
+.. |pct-type_descr_ldpc5g| replace:: Apply the 5G rate matching.
+
+.. note:: The puncturer is automatically disabled (``NO``) when the frame size
+   is equal to the codeword size.
 
 .. _pct-ldpc-pct-pattern:
 

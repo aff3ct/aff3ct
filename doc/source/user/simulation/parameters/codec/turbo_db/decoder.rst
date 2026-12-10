@@ -76,7 +76,7 @@ Please refer to the |RSC| |DB| :ref:`dec-rsc_db-dec-implem` parameter.
 
    :Type: integer
    :Default: ``2``
-   :Examples: ``--dec-fnc-crc-ite 1``
+   :Examples: ``--dec-crc-start 1``
 
 |factory::Decoder_turbo_DB::p+crc-start|
 

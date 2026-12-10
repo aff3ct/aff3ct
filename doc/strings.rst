@@ -232,7 +232,7 @@
 
 .. --------------------------------------------------- factory Coset parameters
 
-.. |factory::Coset::p+size,N| replace::
+.. |factory::Coset::p+size| replace::
    Set the frame size.
 
 .. |factory::Coset::p+type| replace::
@@ -363,6 +363,18 @@
 .. --------------------------------------- factory Decoder_polar_PAC parameters
 
 .. |factory::Decoder_polar_PAC::p+lists,L| replace::
+   Set the number of lists to maintain in the |SCL| decoder.
+
+.. |factory::Decoder_polar_PAC::p+delta| replace::
+   Set the threshold step of the ``FANO`` decoder.
+
+.. |factory::Decoder_polar_PAC::p+perr-snr| replace::
+   Set the |SNR| (:math:`E_b/N_0` in dB) used to compute the error
+   probabilities of the bit channels in the metric of the ``FANO`` decoder.
+
+.. ---------------------------------------- factory Decoder_polar_PT parameters
+
+.. |factory::Decoder_polar_PT::p+lists,L| replace::
    Set the number of lists to maintain in the |SCL| decoder.
 
 .. ---------------------------------------------- factory Decoder_RA parameters
@@ -850,7 +862,19 @@
 .. |factory::Frozenbits_generator_MK::p+dump-path| replace::
    Set the path to store the best channels.
 
+.. ---------------------------------- factory Pretransform_generator parameters
+
+.. |factory::Pretransform_generator::p+gen-method| replace::
+   Select the pre-transformation generation method.
+
+.. |factory::Pretransform_generator::p+path| replace::
+   Set the path to the file that describes the pre-transformation (the dynamic
+   frozen bits), to use with the ``FILE`` method.
+
 .. ---------------------------------------------- factory Polar_code parameters
+
+.. |factory::Polar_code::p+cw-size,N| replace::
+   Set the codeword size :math:`N`.
 
 .. |factory::Polar_code::p+kernel| replace::
    Set the polar code kernel (squared matrix only).
