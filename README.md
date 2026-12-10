@@ -4,7 +4,7 @@
 [![SonarQube Code Coverage](https://gitlab.com/aff3ct/aff3ct/badges/master/coverage.svg)](https://sonarqube.inria.fr/sonarqube/dashboard?id=storm%3Aaff3ct%3Agitlab%3Amaster)
 [![Documentation Build Status](https://img.shields.io/readthedocs/aff3ct.svg)](https://readthedocs.org/projects/aff3ct/)
 [![Latest Release](https://img.shields.io/github/release/aff3ct/aff3ct.svg)](https://github.com/aff3ct/aff3ct/releases)
-[![DOI](https://zenodo.org/badge/60615913.svg)](https://zenodo.org/badge/latestdoi/60615913)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.595356-blue.svg)](https://doi.org/10.5281/zenodo.595356)
 [![License: MIT](https://img.shields.io/github/license/aff3ct/aff3ct.svg)](./LICENSE)
 
 **AFF3CT** is **a simulator** and **a library** dedicated to the Forward Error
