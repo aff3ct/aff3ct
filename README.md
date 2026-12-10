@@ -1,7 +1,7 @@
 # AFF3CT: A Fast Forward Error Correction Toolbox!
 
-[![GitLab Pipeline Status](https://img.shields.io/gitlab/pipeline/aff3ct/aff3ct.svg)](https://gitlab.com/aff3ct/aff3ct/pipelines)
-[![SonarQube Code Coverage](https://gitlab.com/aff3ct/aff3ct/badges/master/coverage.svg)](https://sonarqube.inria.fr/sonarqube/dashboard?id=storm%3Aaff3ct%3Agitlab%3Amaster)
+[![Build](https://github.com/aff3ct/aff3ct/actions/workflows/build.yml/badge.svg?branch=develop)](https://github.com/aff3ct/aff3ct/actions/workflows/build.yml)
+[![Tests](https://github.com/aff3ct/aff3ct/actions/workflows/test.yml/badge.svg?branch=develop)](https://github.com/aff3ct/aff3ct/actions/workflows/test.yml)
 [![Documentation Build Status](https://img.shields.io/readthedocs/aff3ct.svg)](https://readthedocs.org/projects/aff3ct/)
 [![Latest Release](https://img.shields.io/github/release/aff3ct/aff3ct.svg)](https://github.com/aff3ct/aff3ct/releases)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.595356-blue.svg)](https://doi.org/10.5281/zenodo.595356)
