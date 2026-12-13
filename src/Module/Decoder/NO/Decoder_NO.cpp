@@ -10,6 +10,7 @@ using namespace aff3ct::module;
 template<typename B, typename R>
 Decoder_NO<B, R>::Decoder_NO(const int K)
   : Decoder_SISO<B, R>(K, K)
+  , unknown_symbols(false)
 {
     const std::string name = "Decoder_NO";
     this->set_name(name);
@@ -24,6 +25,20 @@ Decoder_NO<B, R>::clone() const
     auto m = new Decoder_NO(*this);
     m->deep_copy(*this);
     return m;
+}
+
+template<typename B, typename R>
+void
+Decoder_NO<B, R>::set_unknown_symbols(const bool enable)
+{
+    this->unknown_symbols = enable;
+}
+
+template<typename B, typename R>
+bool
+Decoder_NO<B, R>::get_unknown_symbols() const
+{
+    return this->unknown_symbols;
 }
 
 template<typename B, typename R>
@@ -50,7 +65,10 @@ Decoder_NO<B, R>::_decode_siho(const R* Y_K, B* V_K, const size_t /*frame_id*/)
 {
     //	auto t_store = std::chrono::steady_clock::now(); // ---------------------------------------------------------
     // STORE
-    tools::hard_decide_unk(Y_K, V_K, this->K);
+    if (this->unknown_symbols)
+        tools::hard_decide_unk(Y_K, V_K, this->K);
+    else
+        tools::hard_decide(Y_K, V_K, this->K);
     //	auto d_store = std::chrono::steady_clock::now() - t_store;
 
     //	(*this)[dec::tsk::decode_siho].update_timer(dec::tm::decode_siho::store, d_store);
@@ -64,7 +82,10 @@ Decoder_NO<B, R>::_decode_siho_cw(const R* Y_K, B* V_K, const size_t /*frame_id*
 {
     //	auto t_store = std::chrono::steady_clock::now(); // ---------------------------------------------------------
     // STORE
-    tools::hard_decide_unk(Y_K, V_K, this->K);
+    if (this->unknown_symbols)
+        tools::hard_decide_unk(Y_K, V_K, this->K);
+    else
+        tools::hard_decide(Y_K, V_K, this->K);
     //	auto d_store = std::chrono::steady_clock::now() - t_store;
 
     //	(*this)[dec::tsk::decode_siho_cw].update_timer(dec::tm::decode_siho_cw::store, d_store);

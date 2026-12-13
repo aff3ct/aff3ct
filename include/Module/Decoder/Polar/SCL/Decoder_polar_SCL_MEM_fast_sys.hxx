@@ -672,7 +672,7 @@ template<typename B, typename R, class API_polar>
 void
 Decoder_polar_SCL_MEM_fast_sys<B, R, API_polar>::_store_cw(B* V_N) const
 {
-    std::copy(this->s[best_path].data(), this->s[best_path].data() + this->N, V_N);
+    tools::fb_extract_copy(this->s[best_path].data(), this->s[best_path].data() + this->N, V_N);
 }
 
 template<typename B, typename R, class API_polar>

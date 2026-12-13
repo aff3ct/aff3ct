@@ -1275,6 +1275,9 @@
 #ifndef Interface_get_set_pretransform_HPP__
 #include <Tools/Interface/Interface_get_set_pretransform.hpp>
 #endif
+#ifndef INTERFACE_GET_SET_UNKNOWN_SYMBOLS_HPP__
+#include <Tools/Interface/Interface_get_set_unknown_symbols.hpp>
+#endif
 #ifndef Interface_get_trellis_HPP__
 #include <Tools/Interface/Interface_get_trellis.hpp>
 #endif

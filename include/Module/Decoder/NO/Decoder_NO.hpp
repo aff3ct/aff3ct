@@ -6,18 +6,27 @@
 #define DECODER_NO_HPP_
 
 #include "Module/Decoder/Decoder_SISO.hpp"
+#include "Tools/Interface/Interface_get_set_unknown_symbols.hpp"
 
 namespace aff3ct
 {
 namespace module
 {
 template<typename B = int, typename R = float>
-class Decoder_NO : public Decoder_SISO<B, R>
+class Decoder_NO
+  : public Decoder_SISO<B, R>
+  , public tools::Interface_get_set_unknown_symbols
 {
+  protected:
+    bool unknown_symbols;
+
   public:
     Decoder_NO(const int K);
     virtual ~Decoder_NO() = default;
     virtual Decoder_NO<B, R>* clone() const;
+
+    virtual void set_unknown_symbols(const bool enable);
+    virtual bool get_unknown_symbols() const;
 
   protected:
     using Decoder_SISO<B, R>::_decode_siso;
