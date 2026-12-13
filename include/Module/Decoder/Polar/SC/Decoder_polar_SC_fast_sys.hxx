@@ -548,7 +548,7 @@ Decoder_polar_SC_fast_sys<B, R, API_polar>::_store_cw(B* V_N)
     constexpr int n_frames = API_polar::get_n_frames();
 
     if (n_frames == 1)
-        std::copy(this->s.begin(), this->s.begin() + this->N, V_N);
+        tools::fb_extract_copy(this->s.data(), this->s.data() + this->N, V_N);
     else
     {
         bool fast_deinterleave = false;
@@ -579,6 +579,8 @@ Decoder_polar_SC_fast_sys<B, R, API_polar>::_store_cw(B* V_N)
             for (auto f = 0; f < n_frames; f++)
                 frames[f] = (B*)(V_N + f * this->N);
             tools::Reorderer_static<B, n_frames>::apply_rev(this->s.data(), frames, this->N);
+            // convert the internal representation of the bits into {0, 1}
+            tools::fb_extract_copy(V_N, V_N + n_frames * this->N, V_N);
         }
     }
 }
