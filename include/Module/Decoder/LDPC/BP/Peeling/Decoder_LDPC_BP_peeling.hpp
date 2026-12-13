@@ -10,6 +10,7 @@
 #include "Module/Decoder/Decoder_SIHO.hpp"
 #include "Module/Decoder/LDPC/BP/Decoder_LDPC_BP.hpp"
 #include "Tools/Algo/Matrix/Sparse_matrix/Sparse_matrix.hpp"
+#include "Tools/Interface/Interface_get_set_unknown_symbols.hpp"
 
 namespace aff3ct
 {
@@ -20,9 +21,11 @@ template<typename B = int, typename R = float>
 class Decoder_LDPC_BP_peeling
   : public Decoder_SIHO<B, R>
   , public Decoder_LDPC_BP
+  , public tools::Interface_get_set_unknown_symbols
 {
   protected:
     const std::vector<unsigned> info_bits_pos;
+    bool unknown_symbols;
 
     // data structures for iterative decoding
     std::vector<B> var_nodes;
@@ -38,6 +41,9 @@ class Decoder_LDPC_BP_peeling
                             const int syndrome_depth = 1);
     virtual ~Decoder_LDPC_BP_peeling() = default;
     virtual Decoder_LDPC_BP_peeling<B, R>* clone() const;
+
+    virtual void set_unknown_symbols(const bool enable);
+    virtual bool get_unknown_symbols() const;
 
   protected:
     void _store(B* V_K, const size_t frame_id);

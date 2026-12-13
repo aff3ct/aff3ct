@@ -12,6 +12,7 @@
 #include "Simulation/BFER/Simulation_BFER.hpp"
 #include "Tools/Display/Statistics/Statistics.hpp"
 #include "Tools/Display/rang_format/rang_format.h"
+#include "Tools/Interface/Interface_get_set_unknown_symbols.hpp"
 #include "Tools/Reporter/BFER/Reporter_BFER.hpp"
 #include "Tools/Reporter/MI/Reporter_MI.hpp"
 #include "Tools/Reporter/Noise/Reporter_noise.hpp"
@@ -127,6 +128,12 @@ Simulation_BFER<B, R>::configure_sequence_tasks()
         std::ofstream dot_file(params_BFER.sequence_path);
         this->sequence->export_dot(dot_file);
     }
+
+    // the erasures have to be counted as errors by the monitor when the noise is an event probability (BEC, BSC):
+    // the modules able to output unknown symbols are configured accordingly (hard decisions in {0, 1} otherwise)
+    const bool unknown_symbols = params_BFER.noise->type == "EP";
+    for (auto& mod : sequence->get_modules<tools::Interface_get_set_unknown_symbols>())
+        mod->set_unknown_symbols(unknown_symbols);
 
     for (auto& mod : sequence->get_modules<spu::module::Module>())
         for (auto& tsk : mod->tasks)

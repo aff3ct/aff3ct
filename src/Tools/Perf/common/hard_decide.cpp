@@ -78,7 +78,7 @@ aff3ct::tools::hard_decide_unk(const Q* in, B* out, const unsigned size)
         }
     }
 
-    tools::hard_decide_seq(in + vec_loop_size, out + vec_loop_size, size - vec_loop_size);
+    tools::hard_decide_unk_seq(in + vec_loop_size, out + vec_loop_size, size - vec_loop_size);
 }
 
 // ==================================================================================== explicit template instantiation

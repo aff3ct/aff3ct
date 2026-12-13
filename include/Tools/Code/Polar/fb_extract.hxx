@@ -8,6 +8,15 @@ namespace aff3ct
 {
 namespace tools
 {
+// The polar decoders internally represent the bit '1' by a non-zero value (typically the sign bit only, see
+// 'spu::tools::bit_init<B>()'), this helper converts these internal values into hard decisions in {0, 1}.
+template<typename B>
+inline void
+fb_extract_copy(const B* first, const B* last, B* d_first)
+{
+    std::transform(first, last, d_first, [](const B b) { return b ? (B)1 : (B)0; });
+}
+
 template<typename B, int N_FRAMES>
 void
 fb_extract(const std::vector<std::pair<unsigned char, int>>& leaves_patterns, const B* V_N, B* V_K)
@@ -27,17 +36,18 @@ fb_extract(const std::vector<std::pair<unsigned char, int>>& leaves_patterns, co
             case polar_node_t::RATE_0:
                 break;
             case polar_node_t::RATE_1:
-                std::copy(V_N + off_s * N_FRAMES, V_N + (off_s + n_elmts) * N_FRAMES, V_K + sk_idx);
+                fb_extract_copy(V_N + off_s * N_FRAMES, V_N + (off_s + n_elmts) * N_FRAMES, V_K + sk_idx);
 
                 sk_idx += n_elmts * N_FRAMES;
                 break;
             case polar_node_t::REP:
-                std::copy(V_N + (off_s + n_elmts - 1) * N_FRAMES, V_N + (off_s + n_elmts + 0) * N_FRAMES, V_K + sk_idx);
+                fb_extract_copy(
+                  V_N + (off_s + n_elmts - 1) * N_FRAMES, V_N + (off_s + n_elmts + 0) * N_FRAMES, V_K + sk_idx);
 
                 sk_idx += N_FRAMES;
                 break;
             case polar_node_t::SPC:
-                std::copy(V_N + (off_s + 1) * N_FRAMES, V_N + (off_s + n_elmts) * N_FRAMES, V_K + sk_idx);
+                fb_extract_copy(V_N + (off_s + 1) * N_FRAMES, V_N + (off_s + n_elmts) * N_FRAMES, V_K + sk_idx);
 
                 sk_idx += (n_elmts - 1) * N_FRAMES;
                 break;

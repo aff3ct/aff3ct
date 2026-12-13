@@ -116,11 +116,13 @@ Decoder_polar_SCAN_naive_sys<B, R, F, V, H, I, S>::_store(B* V_KN, bool coded) c
         for (auto i = 0; i < this->N; i++)
             if (!this->frozen_bits[i]) // if i is not a frozen bit
                 V_KN[k++] =
-                  H(this->feedback_graph[this->layers_count - 1][i] + this->soft_graph[this->layers_count - 1][i]);
+                  H(this->feedback_graph[this->layers_count - 1][i] + this->soft_graph[this->layers_count - 1][i]) ? 1
+                                                                                                                   : 0;
     }
     else
         for (auto i = 0; i < this->N; i++)
-            V_KN[i] = H(this->feedback_graph[this->layers_count - 1][i] + this->soft_graph[this->layers_count - 1][i]);
+            V_KN[i] =
+              H(this->feedback_graph[this->layers_count - 1][i] + this->soft_graph[this->layers_count - 1][i]) ? 1 : 0;
 }
 }
 }

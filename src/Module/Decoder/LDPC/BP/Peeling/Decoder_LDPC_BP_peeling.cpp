@@ -20,6 +20,7 @@ Decoder_LDPC_BP_peeling<B, R>::Decoder_LDPC_BP_peeling(const int K,
   : Decoder_SIHO<B, R>(K, N)
   , Decoder_LDPC_BP(K, N, n_ite, _H, enable_syndrome, syndrome_depth)
   , info_bits_pos(info_bits_pos)
+  , unknown_symbols(false)
   , var_nodes(N)
   , check_nodes(this->H.get_n_cols())
 {
@@ -38,6 +39,20 @@ Decoder_LDPC_BP_peeling<B, R>::clone() const
     auto m = new Decoder_LDPC_BP_peeling(*this);
     m->deep_copy(*this);
     return m;
+}
+
+template<typename B, typename R>
+void
+Decoder_LDPC_BP_peeling<B, R>::set_unknown_symbols(const bool enable)
+{
+    this->unknown_symbols = enable;
+}
+
+template<typename B, typename R>
+bool
+Decoder_LDPC_BP_peeling<B, R>::get_unknown_symbols() const
+{
+    return this->unknown_symbols;
 }
 
 template<typename B, typename R>
@@ -227,15 +242,29 @@ template<typename B, typename R>
 void
 Decoder_LDPC_BP_peeling<B, R>::_store(B* V_K, const size_t /*frame_id*/)
 {
-    for (auto i = 0; i < this->K; i++)
-        V_K[i] = this->var_nodes[this->info_bits_pos[i]];
+    if (this->unknown_symbols)
+        for (auto i = 0; i < this->K; i++)
+            V_K[i] = this->var_nodes[this->info_bits_pos[i]];
+    else // the unresolved erasures are decided as '0' (like a null LLR in 'tools::hard_decide')
+        for (auto i = 0; i < this->K; i++)
+        {
+            const auto v = this->var_nodes[this->info_bits_pos[i]];
+            V_K[i] = (v && !tools::is_unknown_symbol<B>(v)) ? (B)1 : (B)0;
+        }
 }
 
 template<typename B, typename R>
 void
 Decoder_LDPC_BP_peeling<B, R>::_store_cw(B* V_N, const size_t /*frame_id*/)
 {
-    std::copy(this->var_nodes.begin(), this->var_nodes.end(), V_N);
+    if (this->unknown_symbols)
+        std::copy(this->var_nodes.begin(), this->var_nodes.end(), V_N);
+    else // the unresolved erasures are decided as '0' (like a null LLR in 'tools::hard_decide')
+        for (auto i = 0; i < this->N; i++)
+        {
+            const auto v = this->var_nodes[i];
+            V_N[i] = (v && !tools::is_unknown_symbol<B>(v)) ? (B)1 : (B)0;
+        }
 }
 
 // ==================================================================================== explicit template instantiation
