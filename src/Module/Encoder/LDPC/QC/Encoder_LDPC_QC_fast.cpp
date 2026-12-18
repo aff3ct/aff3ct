@@ -23,7 +23,6 @@ Encoder_LDPC_QC_fast<B>::Encoder_LDPC_QC_fast(const int K,
 {
     const std::string name = "Encoder_LDPC_QC_fast";
     this->set_name(name);
-    this->G = Encoder_LDPC_QC<B>::read_G_file(this->file_name);
     this->_fill_rot();
 }
 
@@ -46,7 +45,7 @@ Encoder_LDPC_QC_fast<B>::_fill_rot()
         for (int i = 0; i < (this->N - this->K_LDPC) / this->Zc; i++)
         {
             std::copy(this->G[j].begin() + i * this->Zc, this->G[j].begin() + (i + 1) * this->Zc, v.begin());
-            this->rot.push_back(std::vector<B>());
+            this->rot.push_back(std::vector<int>());
             this->rot.reserve(this->rot.empty() ? 0 : this->rot.front().size());
             this->rot[i + (this->N - this->K_LDPC) / this->Zc * j] = _find_items(v, 1);
         }
@@ -54,10 +53,10 @@ Encoder_LDPC_QC_fast<B>::_fill_rot()
 }
 
 template<typename B>
-std::vector<B>
+std::vector<int>
 Encoder_LDPC_QC_fast<B>::_find_items(std::vector<B> v, int target)
 {
-    std::vector<B> indices;
+    std::vector<int> indices;
     auto it = v.begin();
     while ((it = std::find_if(it, v.end(), [target](B& e) { return e == target; })) != v.end())
     {

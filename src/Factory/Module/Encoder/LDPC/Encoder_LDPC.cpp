@@ -111,7 +111,8 @@ Encoder_LDPC ::get_headers(std::map<std::string, tools::header_list>& headers, c
         {
             std::string G_path = "conf/enc/LDPC/5G/NR_" + std::to_string(base_graph.Bg) + "_" +
                                  std::to_string(base_graph.index_list) + "_" + std::to_string(base_graph.Zc) + ".txt";
-            headers[p].push_back(std::make_pair("G matrix path", cli::modify_path<cli::Is_file>(G_path)));
+            const auto full_G_path = cli::modify_path<cli::Is_file>(G_path);
+            headers[p].push_back(std::make_pair("G matrix path", full_G_path.empty() ? G_path : full_G_path));
         }
         else
         {
@@ -149,7 +150,9 @@ Encoder_LDPC ::build(const tools::Sparse_matrix& G, const tools::Sparse_matrix& 
         {
             G_path = "conf/enc/LDPC/5G/NR_" + std::to_string(base_graph.Bg) + "_" +
                      std::to_string(base_graph.index_list) + "_" + std::to_string(base_graph.Zc) + ".txt";
-            G_path = cli::modify_path<cli::Is_file>(G_path);
+            // if the file is not found, keep the relative path to report it in the error message
+            const auto full_G_path = cli::modify_path<cli::Is_file>(G_path);
+            if (!full_G_path.empty()) G_path = full_G_path;
         }
         return new module::Encoder_LDPC_QC_fast<B>(
           this->K, base_graph.N_LDPC, base_graph.Zc, G_path.c_str(), base_graph.K_LDPC);

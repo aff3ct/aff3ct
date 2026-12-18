@@ -18,7 +18,7 @@ Encoder_LDPC_QC<B>::Encoder_LDPC_QC(const int K, const int N, const int Zc, cons
   : Encoder_LDPC<B>(K, N)
   , Zc(Zc)
   , file_name(file_name)
-  , G(K / Zc)
+  , G()
   , K_LDPC(K_LDPC == -1 ? K : K_LDPC)
 {
     if (this->K_LDPC < this->K)
@@ -28,9 +28,45 @@ Encoder_LDPC_QC<B>::Encoder_LDPC_QC(const int K, const int N, const int Zc, cons
         throw spu::tools::invalid_argument(__FILE__, __LINE__, __func__, message.str());
     }
 
+    if (this->Zc <= 0)
+    {
+        std::stringstream message;
+        message << "'Zc' has to be greater than 0 ('Zc' = " << this->Zc << ").";
+        throw spu::tools::invalid_argument(__FILE__, __LINE__, __func__, message.str());
+    }
+
+    if (this->K_LDPC >= this->N || this->K_LDPC % this->Zc || this->N % this->Zc)
+    {
+        std::stringstream message;
+        message << "'K_LDPC' and 'N' have to be multiples of 'Zc' and 'K_LDPC' has to be smaller than 'N' ('K_LDPC' = "
+                << this->K_LDPC << ", 'N' = " << this->N << ", 'Zc' = " << this->Zc << ").";
+        throw spu::tools::invalid_argument(__FILE__, __LINE__, __func__, message.str());
+    }
+
     const std::string name = "Encoder_LDPC_QC";
     this->set_name(name);
     this->G = this->read_G_file(this->file_name);
+
+    // 'G' is expected to contain one line per block of 'Zc' information bits, each line being the parity part
+    const size_t n_rows = (size_t)(this->K_LDPC / this->Zc);
+    const size_t n_cols = (size_t)(this->N - this->K_LDPC);
+    if (this->G.size() != n_rows)
+    {
+        std::stringstream message;
+        message << "The generator matrix file '" << this->file_name << "' has to contain 'K_LDPC' / 'Zc' lines ("
+                << n_rows << " expected, " << this->G.size() << " found, 'K_LDPC' = " << this->K_LDPC
+                << ", 'Zc' = " << this->Zc << ").";
+        throw spu::tools::runtime_error(__FILE__, __LINE__, __func__, message.str());
+    }
+    for (size_t r = 0; r < this->G.size(); r++)
+        if (this->G[r].size() != n_cols)
+        {
+            std::stringstream message;
+            message << "Each line of the generator matrix file '" << this->file_name
+                    << "' has to contain 'N' - 'K_LDPC' values (" << n_cols << " expected, " << this->G[r].size()
+                    << " found at line " << r + 1 << ", 'N' = " << this->N << ", 'K_LDPC' = " << this->K_LDPC << ").";
+            throw spu::tools::runtime_error(__FILE__, __LINE__, __func__, message.str());
+        }
 }
 
 template<typename B>
@@ -50,15 +86,18 @@ Encoder_LDPC_QC<B>::read_G_file(const char* file_name)
     std::string ligne;
     std::istream_iterator<int> stream_end;
     std::vector<std::vector<B>> P;
-    if (fichier)
+    if (!fichier)
     {
-        while (std::getline(fichier, ligne))
-        {
-            P.push_back(std::vector<B>());
-            P.reserve(P.empty() ? 0 : P.front().size());
-            std::istringstream ligne_stream(ligne);
-            std::copy(std::istream_iterator<int>(ligne_stream), stream_end, std::back_inserter(P.back()));
-        }
+        std::stringstream message;
+        message << "Can't open '" << file_name << "' file.";
+        throw spu::tools::invalid_argument(__FILE__, __LINE__, __func__, message.str());
+    }
+    while (std::getline(fichier, ligne))
+    {
+        P.push_back(std::vector<B>());
+        P.reserve(P.empty() ? 0 : P.front().size());
+        std::istringstream ligne_stream(ligne);
+        std::copy(std::istream_iterator<int>(ligne_stream), stream_end, std::back_inserter(P.back()));
     }
     return P;
 }

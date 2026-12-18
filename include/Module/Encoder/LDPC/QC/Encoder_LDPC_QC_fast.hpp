@@ -20,7 +20,7 @@ template<typename B = int>
 class Encoder_LDPC_QC_fast : public Encoder_LDPC_QC<B>
 {
   protected:
-    std::vector<std::vector<B>> rot; /* Matrix for Faster Encoding, filled from G. */
+    std::vector<std::vector<int>> rot; /* Matrix for Faster Encoding, filled from G. */
 
   public:
     /*!
@@ -50,7 +50,7 @@ class Encoder_LDPC_QC_fast : public Encoder_LDPC_QC<B>
      */
     void _fill_rot();
     void _encode(const B* U_K, B* X_N, const size_t frame_id);
-    std::vector<B> _find_items(std::vector<B> v, int target);
+    std::vector<int> _find_items(std::vector<B> v, int target);
 };
 }
 }
