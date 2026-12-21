@@ -15,13 +15,16 @@ template<typename B, typename Q>
 void
 aff3ct::tools::hard_decide(const Q* in, B* out, const unsigned size)
 {
+    const mipp::Reg<Q> r_zero_q = (Q)0;
+    const mipp::Reg<B> r_zero_b = (B)0;
+    const mipp::Reg<B> r_one_b = (B)1;
     const auto vec_loop_size = (size / (unsigned)mipp::nElReg<Q>()) * (unsigned)mipp::nElReg<Q>();
     if (mipp::isAligned(in) && mipp::isAligned(out))
     {
         for (unsigned i = 0; i < vec_loop_size; i += mipp::nElReg<Q>())
         {
             const auto q_in = mipp::Reg<Q>(&in[i]);
-            const auto q_out = mipp::cast<Q, B>(q_in) >> (sizeof(B) * 8 - 1);
+            const auto q_out = mipp::blend(r_one_b, r_zero_b, q_in < r_zero_q);
             q_out.store(&out[i]);
         }
     }
@@ -31,7 +34,7 @@ aff3ct::tools::hard_decide(const Q* in, B* out, const unsigned size)
         {
             mipp::Reg<Q> q_in;
             q_in.loadu(&in[i]);
-            const auto q_out = mipp::cast<Q, B>(q_in) >> (sizeof(B) * 8 - 1);
+            const auto q_out = mipp::blend(r_one_b, r_zero_b, q_in < r_zero_q);
             q_out.storeu(&out[i]);
         }
     }
@@ -52,6 +55,9 @@ void
 aff3ct::tools::hard_decide_unk(const Q* in, B* out, const unsigned size)
 {
     const mipp::Reg<B> r_unks = tools::unknown_symbol_val<B>();
+    const mipp::Reg<Q> r_zero_q = (Q)0;
+    const mipp::Reg<B> r_zero_b = (B)0;
+    const mipp::Reg<B> r_one_b = (B)1;
 
     const auto vec_loop_size = (size / (unsigned)mipp::nElReg<Q>()) * (unsigned)mipp::nElReg<Q>();
     if (mipp::isAligned(in) && mipp::isAligned(out))
@@ -60,7 +66,7 @@ aff3ct::tools::hard_decide_unk(const Q* in, B* out, const unsigned size)
         {
             const auto q_in = mipp::Reg<Q>(&in[i]);
             const auto m_unk = tools::is_unknown_llr<Q>(q_in);
-            auto q_out = mipp::cast<Q, B>(q_in) >> (sizeof(B) * 8 - 1);
+            auto q_out = mipp::blend(r_one_b, r_zero_b, q_in < r_zero_q);
             q_out = mipp::blend(r_unks, q_out, m_unk);
             q_out.store(&out[i]);
         }
@@ -72,7 +78,7 @@ aff3ct::tools::hard_decide_unk(const Q* in, B* out, const unsigned size)
             mipp::Reg<Q> q_in;
             q_in.loadu(&in[i]);
             const auto m_unk = tools::is_unknown_llr<Q>(q_in);
-            auto q_out = mipp::cast<Q, B>(q_in) >> (sizeof(B) * 8 - 1);
+            auto q_out = mipp::blend(r_one_b, r_zero_b, q_in < r_zero_q);
             q_out = mipp::blend(r_unks, q_out, m_unk);
             q_out.storeu(&out[i]);
         }
